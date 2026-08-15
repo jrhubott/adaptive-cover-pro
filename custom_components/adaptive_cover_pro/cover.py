@@ -8,8 +8,9 @@ to the source.
 
 The proxy speaks the logical frame in both directions: its slider value is a
 logical position that the coordinator maps into the cover's dispatch frame, and
-``current_cover_position`` maps the source's reading back. Tilt is mirrored
-verbatim — only the position axis is re-framed (#1027 / #1028).
+``current_cover_position`` maps the source's reading back, undoing both inverse
+state and the calibration curve (#925 / #1027 / #1028). Tilt undoes whichever
+transform wrote it — see ``current_cover_tilt_position``.
 """
 
 from __future__ import annotations
@@ -49,7 +50,7 @@ from .cover_types.base import (
     caps_get,
 )
 from .entity_base import _SENTINEL, AdaptiveCoverBaseEntity
-from .position_utils import flip_if
+from .position_utils import InterpolationCurve, from_cover_frame
 
 if TYPE_CHECKING:
     from homeassistant.config_entries import ConfigEntry
@@ -178,17 +179,18 @@ class AdaptiveProxyCover(AdaptiveCoverBaseEntity, CoverEntity):
         state = self._source_state()
         return state is not None and state.state == CoverState.CLOSING
 
-    def _logical_axis_value(self, attr: str, *, inverted: bool) -> int | None:
+    def _logical_axis_value(
+        self, attr: str, *, inverted: bool, curve: InterpolationCurve | None
+    ) -> int | None:
         """Read *attr* off the source and express it in the logical frame.
 
-        One read path for both axes so the un-inversion is written once and
-        only the *predicate* differs — each axis asks the coordinator whether
-        the value it is about to publish was re-framed on the way out.
+        One read path for both axes so the inverse is written once and only the
+        *inputs* differ — each axis asks the coordinator which transforms the
+        value it is about to publish went through on the way out.
 
-        Only inversion is undone. Interpolation is NOT unwound: mapping a motor
-        reading back onto the linear scale is #925's opt-in
-        ``CONF_PROXY_LINEAR_SCALE``, and the coordinator's inversion predicates
-        already report False whenever interpolation is active on that axis.
+        Both halves of the dispatch transform are undone, the calibration curve
+        included. Commands are interpolated on the way out, so a read that
+        skipped the curve would answer a drag to 25 with the motor's 45 (#925).
         """
         state = self._source_state()
         if state is None:
@@ -196,7 +198,7 @@ class AdaptiveProxyCover(AdaptiveCoverBaseEntity, CoverEntity):
         value = state.attributes.get(attr)
         if value is None:
             return None
-        return flip_if(int(value), inverted=inverted)
+        return from_cover_frame(int(value), inverted=inverted, curve=curve)
 
     @property
     def current_cover_position(self) -> int | None:
@@ -226,10 +228,16 @@ class AdaptiveProxyCover(AdaptiveCoverBaseEntity, CoverEntity):
         if estimated is not None:
             # The plan's endpoints were captured in the SOURCE's frame — the same
             # cover-frame numbers the raw attribute carries — so the estimate
-            # owes the reader exactly the same un-inversion a live reading does.
-            return flip_if(estimated, inverted=self.coordinator.position_axis_inverted)
+            # owes the reader exactly the same inverse a live reading does.
+            return from_cover_frame(
+                estimated,
+                inverted=self.coordinator.position_axis_inverted,
+                curve=self.coordinator.interpolation_curve,
+            )
         return self._logical_axis_value(
-            STATE_ATTR_POSITION, inverted=self.coordinator.position_axis_inverted
+            STATE_ATTR_POSITION,
+            inverted=self.coordinator.position_axis_inverted,
+            curve=self.coordinator.interpolation_curve,
         )
 
     @property
@@ -248,6 +256,7 @@ class AdaptiveProxyCover(AdaptiveCoverBaseEntity, CoverEntity):
         return self._logical_axis_value(
             STATE_ATTR_TILT_POSITION,
             inverted=self.coordinator.tilt_read_inverted(self._source_caps()),
+            curve=None,
         )
 
     @property

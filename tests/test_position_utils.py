@@ -16,6 +16,13 @@ import pathlib
 
 import pytest
 
+from custom_components.adaptive_cover_pro.const import (
+    CONF_INTERP,
+    CONF_INTERP_END,
+    CONF_INTERP_LIST,
+    CONF_INTERP_LIST_NEW,
+    CONF_INTERP_START,
+)
 from custom_components.adaptive_cover_pro.position_utils import (
     InterpolationCurve,
     PositionConverter,
@@ -466,3 +473,54 @@ def test_curve_copies_its_control_points_and_stays_hashable() -> None:
     assert InterpolationCurve(normal_list=(0, 50, 100)) == InterpolationCurve(
         normal_list=[0, 50, 100]
     )
+
+
+@pytest.mark.unit
+def test_curve_from_options_reads_every_curve_field() -> None:
+    """The options-to-curve builder every read-side consumer shares (#925)."""
+    assert InterpolationCurve.from_options(
+        {CONF_INTERP: True, CONF_INTERP_START: 20, CONF_INTERP_END: 80}
+    ) == InterpolationCurve(start_value=20, end_value=80)
+    assert InterpolationCurve.from_options(
+        {
+            CONF_INTERP: True,
+            CONF_INTERP_LIST: [0, 25, 58, 100],
+            CONF_INTERP_LIST_NEW: [0, 45, 58, 100],
+        }
+    ) == InterpolationCurve(normal_list=[0, 25, 58, 100], new_list=[0, 45, 58, 100])
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("options", [{}, {CONF_INTERP: False}])
+def test_curve_from_options_is_none_when_interpolation_is_off(options: dict) -> None:
+    """Endpoints left behind by a disabled curve must not un-map a read."""
+    leftover = {CONF_INTERP_START: 20, CONF_INTERP_END: 80}
+    assert InterpolationCurve.from_options({**leftover, **options}) is None
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("curve", "expected"),
+    [
+        pytest.param(InterpolationCurve(), True, id="empty"),
+        pytest.param(
+            InterpolationCurve(start_value=20, end_value=80), True, id="increasing"
+        ),
+        pytest.param(
+            InterpolationCurve(start_value=80, end_value=20), True, id="decreasing"
+        ),
+        pytest.param(
+            InterpolationCurve(normal_list=[0, 25, 58, 100], new_list=[0, 45, 45, 100]),
+            False,
+            id="flat_segment",
+        ),
+        pytest.param(
+            InterpolationCurve(normal_list=[0, 50, 100], new_list=[0, 80, 40]),
+            False,
+            id="fold",
+        ),
+    ],
+)
+def test_curve_is_invertible(curve: InterpolationCurve, expected: bool) -> None:
+    """Only a flat segment or a fold leaves a device reading ambiguous."""
+    assert curve.is_invertible is expected

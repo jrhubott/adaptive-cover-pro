@@ -166,7 +166,12 @@ from .managers.weather import WeatherManager
 from .managers.time_window import TimeWindowManager
 from .managers.toggles import ToggleManager
 from .managers.travel_calibration import TravelTimeCalibrator
-from .position_utils import flip_if, interpolate_position, inverse_state
+from .position_utils import (
+    InterpolationCurve,
+    flip_if,
+    interpolate_position,
+    inverse_state,
+)
 from .pipeline.handlers import (
     ManualOverrideHandler,
     build_handlers,
@@ -390,6 +395,15 @@ class AdaptiveDataUpdateCoordinator(DataUpdateCoordinator[AdaptiveCoverData]):
         # Pinned by test_snapshot_builder.py::
         # test_toggling_interpolation_reloads_rather_than_patching_a_live_coordinator.
         self._use_interpolation = self.config_entry.options.get(CONF_INTERP, False)
+        # Once per load is once per calibration: no curve option is runtime
+        # applicable either, so editing one re-runs this __init__ (#925).
+        curve = self.interpolation_curve
+        if curve is not None and not curve.is_invertible:
+            self.logger.warning(
+                "The position calibration curve has a flat or reversing segment, "
+                "so motor positions cannot be mapped back to the linear scale; "
+                "proxy and group covers will report the raw motor position"
+            )
         self._track_end_time = self.config_entry.options.get(CONF_RETURN_SUNSET)
         # Toggle state manager (switch entities delegate here)
         self._toggles = ToggleManager()
@@ -5417,6 +5431,18 @@ class AdaptiveDataUpdateCoordinator(DataUpdateCoordinator[AdaptiveCoverData]):
         the formula.
         """
         return axis_inverted(self._policy.axes[0], self.config_entry.options)
+
+    @property
+    def interpolation_curve(self) -> InterpolationCurve | None:
+        """This install's calibration curve, or ``None`` when interpolation is off.
+
+        The other half of the read-side frame question
+        :attr:`position_axis_inverted` answers: undoing :meth:`_to_cover_frame`
+        takes both, via ``position_utils.from_cover_frame`` (#925). Derived from
+        the options at read time for the same reason, and because the proxy
+        reads it before the first refresh has run ``_update_options``.
+        """
+        return InterpolationCurve.from_options(self.config_entry.options)
 
     def tilt_read_inverted(self, caps: Any) -> bool:
         """Whether the source's TILT attribute holds a re-framed value.
