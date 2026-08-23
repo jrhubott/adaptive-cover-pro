@@ -251,12 +251,19 @@ class AdaptiveProxyCover(AdaptiveCoverBaseEntity, CoverEntity):
         position-only cover bound to tilt-only hardware via ``_to_cover_frame``
         on ``inverse_state`` (#1027 / #1034). ``tilt_read_inverted`` resolves
         which one ran; the source's capabilities are passed because the last
-        case is a routing decision, not a config one.
+        case is a routing decision, not a config one. ``_to_cover_frame`` also
+        applies the calibration curve and ``_to_wire`` does not, so
+        ``tilt_read_interpolated`` decides whether the curve is undone (#925).
         """
+        caps = self._source_caps()
         return self._logical_axis_value(
             STATE_ATTR_TILT_POSITION,
-            inverted=self.coordinator.tilt_read_inverted(self._source_caps()),
-            curve=None,
+            inverted=self.coordinator.tilt_read_inverted(caps),
+            curve=(
+                self.coordinator.interpolation_curve
+                if self.coordinator.tilt_read_interpolated(caps)
+                else None
+            ),
         )
 
     @property

@@ -5494,6 +5494,26 @@ class AdaptiveDataUpdateCoordinator(DataUpdateCoordinator[AdaptiveCoverData]):
             return self.position_axis_inverted
         return False
 
+    def tilt_read_interpolated(self, caps: Any) -> bool:
+        """Whether the source's TILT attribute holds a calibrated value (#925).
+
+        The curve half of the question :meth:`tilt_read_inverted` answers for
+        inversion, over the same writers. A tilt-PRIMARY axis, and a
+        position-only type rerouted onto tilt-only hardware, are written by
+        :meth:`_to_cover_frame`, which applies the curve. A venetian /
+        day-night shade's SECOND axis is written by the sequencer's
+        ``_to_wire``, which never consults it. ``interpolatable`` on a declared
+        axis states exactly that difference.
+        """
+        axis = next(
+            (a for a in self._policy.axes if a.state_attr == STATE_ATTR_TILT_POSITION),
+            None,
+        )
+        if axis is not None:
+            return axis.interpolatable
+        dispatch_axis = self._policy.select_default_axis(caps)
+        return dispatch_axis.state_attr == STATE_ATTR_TILT_POSITION
+
     def _to_cover_frame(self, value: float) -> int:
         """Map a logical (HA-convention) position into this cover's dispatch frame.
 
