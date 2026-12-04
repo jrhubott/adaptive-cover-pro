@@ -423,6 +423,36 @@ async def test_limit_snap_first_approach_still_bypasses_delta():
 
 
 @pytest.mark.asyncio
+async def test_sunset_position_commanded_once_then_held():
+    """A sunset-position target is latched like a limit (#1350 extended).
+
+    sunset_pos=20, delta_position=10, a coupled venetian (Shelly 2PM Gen4,
+    1.5 s slat time) reaching 20 from below: the follow-up tilt 0 closes the
+    slats and the carriage reads 16. sunset_pos is a delta-gate special, so
+    without the latch every delta_time cycle re-sent 20 and the slats flapped
+    open/closed all night. Cycle 1 sends, cycle 2 is held by the delta gate.
+    """
+    from custom_components.adaptive_cover_pro.const import CONF_SUNSET_POS
+
+    ctx = _limit_context({CONF_SUNSET_POS: 20}, min_change=10)
+    svc = _make_limit_latch_svc(current_position=16)
+
+    with (
+        patch.object(svc, "_check_time_delta", return_value=True),
+        patch.object(
+            svc,
+            "_prepare_service_call",
+            return_value=("set_cover_position", {"entity_id": "cover.test"}, True),
+        ),
+    ):
+        result_1 = await svc.apply_position("cover.test", 20, "default", ctx)
+        result_2 = await svc.apply_position("cover.test", 20, "default", ctx)
+
+    assert result_1 == ("sent", "set_cover_position")
+    assert result_2 == ("skipped", "delta_too_small")
+
+
+@pytest.mark.asyncio
 async def test_limit_flip_between_floor_and_ceiling_refires():
     """A flip between the floor and the ceiling re-fires the bypass each time (issue #1350).
 
