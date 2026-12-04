@@ -84,6 +84,19 @@ __all__ = [
 _STAMP_FROM_POLICY: Any = object()
 
 
+def _is_latchable_special(position: int, context: PositionContext) -> bool:
+    """Return True if *position* takes the one-shot ``snapped_limit`` latch.
+
+    Always-enforced min/max limits (issue #1350) plus every other mid-range
+    special (default_height, sunset_pos, my_position). The 0/100 endpoints are
+    excluded: they keep their own #629 bypass and the forced_endpoint latch.
+    """
+    return position in context.limit_positions or (
+        POSITION_CLOSED < position < POSITION_OPEN
+        and position in context.special_positions
+    )
+
+
 class CoverCommandService:
     """Self-contained service for positioning cover entities.
 
@@ -2103,9 +2116,13 @@ class CoverCommandService:
             # forced_endpoint anti-relay latch's read-before/arm-after
             # shape; see PerEntityState.snapped_limit for why it is not the
             # same field.
+            #
+            # The latch also covers the other mid-range specials
+            # (default_height, sunset_pos, my_position): the same back-drive
+            # re-sent a venetian's sunset position every delta_time cycle.
             _delta_specials = context.special_positions
             if (
-                position in context.limit_positions
+                _is_latchable_special(position, context)
                 and self._get(entity_id).snapped_limit == position
             ):
                 _delta_specials = [p for p in _delta_specials if p != position]
@@ -2549,7 +2566,7 @@ class CoverCommandService:
         # auditable, independently issue-numbered invariants with an
         # abstraction that hides the very rule each latch exists to state.
         self.state(entity_id).snapped_limit = (
-            position if position in context.limit_positions else None
+            position if _is_latchable_special(position, context) else None
         )
 
         # Cover-type policy hook: dual-axis covers (venetian) run their
