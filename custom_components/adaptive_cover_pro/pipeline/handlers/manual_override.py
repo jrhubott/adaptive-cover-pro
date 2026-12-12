@@ -42,7 +42,7 @@ class ManualOverrideHandler(OverrideHandler):
         # entry in ``snapshot.cover_positions`` (#1174). A coupled type is still
         # judged on this scalar, because its entities describe one geometry. In
         # both cases its other job here is the presence marker the #1170
-        # priority gate and ``skip_command`` key on.
+        # priority gate keys on.
         held_position: int | None = snapshot.current_cover_position
 
         if snapshot.cover.direct_sun_valid:
@@ -84,13 +84,14 @@ class ManualOverrideHandler(OverrideHandler):
             reason_payload=reason_payload,
             raw_calculated_position=compute_raw_calculated_position(snapshot),
             held_position=held_position,
-            # When the cover's physical position is known, genuinely hold there:
-            # ``position`` stays the would-be shadow for diagnostics, but
-            # skip_command suppresses the dispatch so we don't drive the cover to
-            # the default it merely shadows (issue #809).  When held_position is
-            # None (no feedback) fall through without holding — parity with
-            # motion_timeout's ``current_cover_position is not None`` guard.
-            skip_command=held_position is not None,
+            # Always hold: ``position`` stays the would-be shadow for diagnostics,
+            # but skip_command suppresses the dispatch so we don't drive the
+            # cover to the default it merely shadows (issue #809).  This also
+            # applies when held_position is None — e.g. right after an HA
+            # restart, while a restored override's cover is still ``unknown`` —
+            # because sending the shadow then moves a cover the user placed by
+            # hand.  Same shape as group_lock's hold.
+            skip_command=True,
         )
 
     def describe_skip(self, snapshot: PipelineSnapshot) -> Reason:  # noqa: ARG002
