@@ -556,11 +556,11 @@ def test_handler_sets_skip_command_when_held_position_known_in_fov() -> None:
     assert result.held_position == 50
 
 
-def test_handler_no_skip_command_when_held_position_unknown() -> None:
-    """Override active but no physical position reported → do NOT hold.
+def test_handler_skip_command_when_held_position_unknown() -> None:
+    """Override active but no physical position reported → still hold.
 
-    With held_position unknown the handler cannot hold at a known position, so
-    skip_command stays False (parity with motion_timeout's guard)  (issue #809).
+    A restored override whose cover is still ``unknown`` after a restart must
+    not fall through and send the shadowed default position.
     """
     handler = ManualOverrideHandler()
     snap = make_snapshot(
@@ -570,7 +570,7 @@ def test_handler_no_skip_command_when_held_position_unknown() -> None:
     )
     result = handler.evaluate(snap)
     assert result is not None
-    assert result.skip_command is False
+    assert result.skip_command is True
     assert result.held_position is None
 
 

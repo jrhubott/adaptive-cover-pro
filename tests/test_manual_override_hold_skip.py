@@ -239,6 +239,33 @@ async def test_missing_verdict_falls_back_to_singular_skip():
     assert kwargs["extras"]["held_position"] == 42
 
 
+@pytest.mark.unit
+@pytest.mark.asyncio
+async def test_restored_override_does_not_move_cover_without_position_read():
+    """A restored manual override must not drive a cover that reports no position.
+
+    After an HA restart the override is restored, but a Zigbee/MQTT cover sits in
+    ``unknown`` until it publishes its first position. The handler then sees no
+    physical position; the cycle must still hold instead of sending the
+    default/sunset position the override merely shadows.
+    """
+    result = ManualOverrideHandler().evaluate(
+        make_snapshot(
+            manual_override_active=True,
+            direct_sun_valid=False,
+            current_cover_position=None,
+            default_position=0,
+        )
+    )
+    coord = _coordinator_with(result)
+
+    await coord._dispatch_to_cover("cover.living_room", 0, "startup", MagicMock())
+
+    coord._cmd_svc.apply_position.assert_not_called()
+    args, _ = coord._cmd_svc.record_skipped_action.call_args
+    assert args[1] == "manual_override_hold"
+
+
 # ---------------------------------------------------------------------------
 # Issue #888: the assumed My value feeds the #809 hold on open/close-only covers
 # ---------------------------------------------------------------------------
