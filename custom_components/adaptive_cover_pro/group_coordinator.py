@@ -83,7 +83,7 @@ from .managers.cover_command import CoverCommandService
 from .managers.cover_command.state_store import PositionContext
 from .managers.grace_period import GracePeriodManager
 from .pipeline.types import GroupIntent
-from .position_utils import flip_if
+from .position_utils import InterpolationCurve, from_cover_frame
 from .state.area_resolver import area_device_ids, device_area_id
 
 _LOGGER = logging.getLogger(__name__)
@@ -837,8 +837,9 @@ class GroupCoordinator(DataUpdateCoordinator[GroupAggregates]):
         it publishes and the number its slider accepts are logical, and
         ``async_set_position`` hands that logical value to each ACP member,
         which re-frames it for its own hardware. Members can be configured
-        differently — one on ``inverse_state``, one not — so the raw aggregate
-        genuinely mixes frames and cannot be un-inverted after the fact.
+        differently — one on ``inverse_state``, one on a calibration curve, one
+        on neither — so the raw aggregate genuinely mixes frames and cannot be
+        converted after the fact (#925).
         Normalising per member is the only thing that composes.
         """
         member_positions: dict[str, int | None] = {}
@@ -851,12 +852,15 @@ class GroupCoordinator(DataUpdateCoordinator[GroupAggregates]):
             # member's options rather than its runtime_data so a mid-reload
             # member still contributes its reading in the right frame.
             inverted = axis_inverted(policy.axes[0], entry.options)
+            curve = InterpolationCurve.from_options(entry.options)
             for entity_id in entry.options.get(CONF_ENTITIES, []):
                 raw = policy.read_axis_value(self.hass, entity_id, caps=None)
                 member_positions[entity_id] = (
-                    flip_if(raw, inverted=inverted) if raw is not None else raw
+                    from_cover_frame(raw, inverted=inverted, curve=curve)
+                    if raw is not None
+                    else None
                 )
-        # Generic (non-ACP) covers are adopted as-is — ACP holds no inversion
+        # Generic (non-ACP) covers are adopted as-is — ACP holds no frame
         # config for them, so their reading is already the logical one.
         for entity_id in self.generic_cover_ids():
             member_positions[entity_id] = self._adopt_policy.read_axis_value(

@@ -3,12 +3,18 @@
 from __future__ import annotations
 
 import math
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 
 from .const import (
+    CONF_INTERP,
+    CONF_INTERP_END,
+    CONF_INTERP_LIST,
+    CONF_INTERP_LIST_NEW,
+    CONF_INTERP_START,
     POSITION_CLOSED,
     POSITION_OPEN,
     VENETIAN_TILT_TRANSFORM_CLAMP,
@@ -142,6 +148,40 @@ class InterpolationCurve:
             value = getattr(self, name)
             if value is not None and not isinstance(value, tuple):
                 object.__setattr__(self, name, tuple(value))
+
+    @classmethod
+    def from_options(cls, options: Mapping[str, Any]) -> InterpolationCurve | None:
+        """Build the curve a config entry describes, or ``None`` when it is off.
+
+        Gated on the master enable exactly as ``coordinator._to_cover_frame``
+        gates the forward map, so a stray start/end left behind by a disabled
+        curve never un-maps a read. Shared by every reader that needs the
+        inverse: the pipeline snapshot, the proxy cover and the group cover.
+        """
+        if not options.get(CONF_INTERP):
+            return None
+        return cls(
+            start_value=options.get(CONF_INTERP_START),
+            end_value=options.get(CONF_INTERP_END),
+            normal_list=options.get(CONF_INTERP_LIST),
+            new_list=options.get(CONF_INTERP_LIST_NEW),
+        )
+
+    @property
+    def is_invertible(self) -> bool:
+        """Whether :func:`from_cover_frame` can undo this curve.
+
+        False only when the device range has a flat segment or a fold, the case
+        :func:`_un_interpolate` returns untouched. An empty curve is the
+        identity, so it counts as invertible.
+        """
+        ranges = _interp_ranges(
+            self.start_value, self.end_value, self.normal_list, self.new_list
+        )
+        if ranges is None:
+            return True
+        _, new_range = ranges
+        return _strictly_increasing(new_range) or _strictly_increasing(new_range[::-1])
 
 
 def _interp_ranges(

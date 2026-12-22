@@ -340,3 +340,40 @@ def test_position_only_tilt_read_false_when_caps_unknown(
     """
     coord = _coordinator(cover_type, options)
     assert coord.tilt_read_inverted(None) is False
+
+
+# ---------------------------------------------------------------------------
+# The curve half: ``tilt_read_interpolated`` (issue #925)
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("caps", _ALL_CAPS)
+def test_only_a_primary_tilt_axis_is_interpolated(caps: dict | None) -> None:
+    """``_to_cover_frame`` writes a primary tilt axis, ``_to_wire`` a second one."""
+    for cover_type in _TILT_PRIMARY_COVER_TYPES:
+        coord = _coordinator(cover_type, {})
+        assert (
+            AdaptiveDataUpdateCoordinator.tilt_read_interpolated(coord, caps) is True
+        ), cover_type
+    for cover_type in _DUAL_AXIS_COVER_TYPES:
+        coord = _coordinator(cover_type, {})
+        assert (
+            AdaptiveDataUpdateCoordinator.tilt_read_interpolated(coord, caps) is False
+        ), cover_type
+
+
+@pytest.mark.parametrize("cover_type", _POSITION_ONLY_COVER_TYPES)
+@pytest.mark.parametrize(
+    ("caps", "expected"),
+    [
+        pytest.param(_CAPS_TILT_ONLY, True, id="rerouted_to_tilt"),
+        pytest.param(_CAPS_POSITION_ONLY, False, id="caps_position_only"),
+        pytest.param(_CAPS_POSITION_AND_TILT, False, id="caps_position_and_tilt"),
+    ],
+)
+def test_position_only_tilt_is_interpolated_only_when_rerouted(
+    cover_type: str, caps: dict, expected: bool
+) -> None:
+    """The tilt attribute carries the curve only if the dispatch went there."""
+    coord = _coordinator(cover_type, {})
+    assert AdaptiveDataUpdateCoordinator.tilt_read_interpolated(coord, caps) is expected
