@@ -27,6 +27,14 @@ from custom_components.adaptive_cover_pro.config_flow import (
     _resolve_summary_language,
 )
 from custom_components.adaptive_cover_pro.const import (
+    CONF_CLIMATE_MODE,
+    CONF_EXTREME_HEAT_POSITION,
+    CONF_OUTSIDETEMP_ENTITY,
+    CONF_OUTSIDE_THRESHOLD,
+    CONF_TEMP_ENTITY,
+    CONF_TEMP_EXTREME_HEAT,
+    CONF_TEMP_HIGH,
+    CONF_TEMP_LOW,
     CoverType,
 )
 from custom_components.adaptive_cover_pro.cover_types._summary_labels import (
@@ -220,3 +228,35 @@ def test_config_summary_placeholder_parity_de_fr() -> None:
     placeholders as en — else HA silently drops the translated key.
     """
     i18n_parity.assert_placeholder_parity(SUMMARY_I18N_DIR)
+
+
+@pytest.mark.parametrize("language", ["en", "de", "fr"])
+@pytest.mark.parametrize("thresholds", [(69, 74, 68, 95), (20, 24, 21, 35)])
+def test_climate_summary_does_not_assume_celsius(language, thresholds):
+    """Thresholds are stored in the source sensor unit (#1437)."""
+    lo, hi, outside, extreme = thresholds
+    config = {
+        CONF_CLIMATE_MODE: True,
+        CONF_TEMP_ENTITY: "sensor.indoor",
+        CONF_TEMP_LOW: lo,
+        CONF_TEMP_HIGH: hi,
+        CONF_OUTSIDETEMP_ENTITY: "sensor.outdoor",
+        CONF_OUTSIDE_THRESHOLD: outside,
+        CONF_TEMP_EXTREME_HEAT: extreme,
+        CONF_EXTREME_HEAT_POSITION: 20,
+    }
+    summary = _build_config_summary(
+        config, CoverType.BLIND, labels=_load_summary_labels_sync(language)
+    )
+    line = next(
+        line
+        for line in summary.splitlines()
+        if "sensor.indoor" in line and "sensor.outdoor" in line
+    )
+    assert f"{lo}–{hi}°" in line
+    assert f"sensor.outdoor > {outside}°" in line
+    assert f"{extreme}{' ' if language == 'fr' else ''}°" in line
+    assert "°C" not in line
+    assert "°F" not in line
+    assert config[CONF_TEMP_LOW] == lo
+    assert config[CONF_OUTSIDE_THRESHOLD] == outside
