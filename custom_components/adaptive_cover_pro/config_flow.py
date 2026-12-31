@@ -1879,18 +1879,20 @@ _SUMMARY_LABELS_EN: dict[str, str] = {
         "⚠️ Cloud suppression is disabled, so {items} will be ignored."
     ),
     # --- Climate (50) ---
+    # Thresholds use the active temperature source's units, not always Celsius.
+    # Keep the narrative unit-neutral, like the hysteresis release labels.
     "rules.climate": ("🌡️ Climate mode: adjusts strategy for heating/cooling{detail}"),
-    "climate.comfort_range": "comfort range {lo}–{hi}°C",
+    "climate.comfort_range": "comfort range {lo}–{hi}°",
     "climate.using": "using {entity}",
     "climate.using_area": "using area temperature sensor",
-    "climate.outside_thresh": "outside: {entity} > {thresh}°C",
+    "climate.outside_thresh": "outside: {entity} > {thresh}°",
     "climate.outside": "outside: {entity}",
     "climate.weather": "weather: {entity}",
     "climate.presence": "presence: {entity}",
     "climate.transparent": "transparent blind",
     "climate.winter_close": "closes fully in winter for insulation",
     "climate.summer_full_close": "closes fully in summer heat",
-    "climate.extreme_heat": "holds {pos}% all day above {thresh}°C outside",
+    "climate.extreme_heat": "holds {pos}% all day above {thresh}° outside",
     "climate.hold_time": " · smoothing hold {secs}s",
     "climate.release": " · release when {parts}",
     "climate.temp_low_release": "winter ≥ {release}°",

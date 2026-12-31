@@ -3804,7 +3804,7 @@ def test_outside_threshold_shown_on_climate_line():
         CONF_OUTSIDE_THRESHOLD: 28,
     }
     summary = _build_config_summary(cfg, CoverType.BLIND)
-    assert "sensor.outdoor > 28°C" in summary
+    assert "sensor.outdoor > 28°" in summary
 
 
 def test_transparent_blind_note_on_climate_line():
@@ -3854,7 +3854,7 @@ def test_extreme_heat_note_on_climate_line():
     }
     summary = _build_config_summary(cfg, CoverType.BLIND)
     climate_line = next(ln for ln in summary.splitlines() if "Climate mode" in ln)
-    assert "holds 20% all day above 35°C outside" in climate_line
+    assert "holds 20% all day above 35° outside" in climate_line
 
 
 def test_extreme_heat_note_defaults_hold_to_closed_when_position_unset():
@@ -3864,7 +3864,7 @@ def test_extreme_heat_note_defaults_hold_to_closed_when_position_unset():
     cfg = {CONF_CLIMATE_MODE: True, CONF_TEMP_EXTREME_HEAT: 35}
     summary = _build_config_summary(cfg, CoverType.BLIND)
     climate_line = next(ln for ln in summary.splitlines() if "Climate mode" in ln)
-    assert "holds 0% all day above 35°C outside" in climate_line
+    assert "holds 0% all day above 35° outside" in climate_line
 
 
 def test_extreme_heat_absent_when_threshold_unset():
