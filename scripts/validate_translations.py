@@ -6,7 +6,7 @@ Usage:
     ./scripts/validate_translations.py de         # Show detailed report for one language
     ./scripts/validate_translations.py --ci       # CI mode: exit 1 if any language has missing/extra keys
 
-Shipped languages: en (source), de, fr. All sections including `services` must be
+Shipped languages: en (source), de, fr, pt-BR. All sections including `services` must be
 present in every language file.
 
 STATUS LEGEND:
@@ -34,7 +34,7 @@ TRANSLATIONS_DIR = (
 )
 EN_FILE = TRANSLATIONS_DIR / "en.json"
 
-LANGUAGES = ["de", "fr"]
+LANGUAGES = ["de", "fr", "pt-BR"]
 
 EN_ONLY_SECTIONS: tuple[str, ...] = ()
 
@@ -48,6 +48,7 @@ WORD_NUMBER_PATTERN = re.compile(r"^[A-Za-z][A-Za-z\s]* \d+$")
 # Dotpath keys whose values are deliberately language-universal (proper nouns,
 # single words that are identical in all shipped languages, etc.).
 UNIVERSAL_KEYS: set[str] = {
+    "entity.sensor.decision_trace.state.solar",  # "Solar" — same in pt-BR
     "title",  # product name "Adaptive Cover Pro"
     "config.step.create_new.data.name",  # "Name" — same in DE/FR
     "config.step.duplicate_configure.data.name",  # "Name" — same in DE/FR

@@ -1,0 +1,131 @@
+{
+  "fragment": {
+    "sunset_position": "posição do pôr do sol",
+    "default_position": "posição padrão",
+    "cloudy_position": "posição nublada",
+    "cloud_escalated_position": "abertura total após o atraso de nebulosidade",
+    "coverage_step": " (passo de cobertura, máx. {steps})",
+    "z_adjusted": " (ajustado em Z)",
+    "gate_blocked_by": " (bloqueado por {entities})",
+    "bypass_note": " [ignora o controle automático]",
+    "season_extreme_heat": "calor extremo",
+    "season_tracking_off": "padrão: rastreamento desligado nesta estação",
+    "season_summer": "verão",
+    "season_winter": "inverno",
+    "season_glare_low_light": "controle de ofuscamento (pouca luz)",
+    "season_glare": "controle de ofuscamento",
+    "trigger_not_sunny": "tempo não ensolarado",
+    "trigger_lux_below": "lux abaixo do limite",
+    "trigger_irradiance_below": "irradiância abaixo do limite",
+    "trigger_cloud_above": "cobertura de nuvens acima do limite",
+    "trigger_smoothing_hold": "espera de suavização",
+    "trigger_template": "modelo",
+    "trigger_fallback": "gatilho",
+    "axis_position": "posição",
+    "axis_tilt": "inclinação",
+    "gate_blocked_by_template": " (bloqueado pelo modelo da condição)",
+    "gate_blocked_by_both": " (bloqueado por {entities} e pelo modelo da condição)"
+  },
+  "solar": {
+    "tracking": "sol dentro do ângulo de aceitação — posição {position}%{suffix}"
+  },
+  "manual": {
+    "holding_solar": "controle manual ativo — mantendo {held}% (o solar seria {position}%)",
+    "solar_only": "controle manual ativo — o solar seria {position}%",
+    "holding_label": "controle manual ativo — mantendo {held}% ({pos_label} seria {position}%)",
+    "label_only": "controle manual ativo — {pos_label} {position}%"
+  },
+  "occupancy": {
+    "holding": "tempo limite de ocupação — mantendo a posição {held}% (sol dentro do ângulo de aceitação)",
+    "label": "tempo limite de ocupação ativo — {pos_label} {position}%"
+  },
+  "climate": {
+    "active": "modo climático ativo ({season}) — posição {position}%"
+  },
+  "glare": {
+    "protection": "proteção de zona de ofuscamento ({zones}) — distância efetiva {distance:.2f}m{z_suffix} → posição {position}%"
+  },
+  "cloud": {
+    "suppression": "supressão por nebulosidade/pouca luz — {triggers} → {pos_label} {position}%"
+  },
+  "weather": {
+    "active": "substituição meteorológica ativa — posição {position}%{bypass_note}"
+  },
+  "custom": {
+    "head_named": "{name} ativa",
+    "head_slot": "posição personalizada nº {slot} ativa ({trigger})",
+    "use_my": "{head} — usar posição My ({position}%){bypass_note}",
+    "position": "{head} — posição {position}%{bypass_note}"
+  },
+  "default": {
+    "sunset_use_my": "posição do pôr do sol — usar posição My ({position}%)",
+    "no_condition": "nenhuma condição ativa — {pos_label} {position}%"
+  },
+  "group": {
+    "lock": "bloqueio de grupo do grupo {group_id} — mantendo {position}%",
+    "scene": "cena de grupo '{scene}' do grupo {group_id} → {position}%"
+  },
+  "registry": {
+    "outprioritized": "superado em prioridade por {handler}",
+    "floor_raised": "posição mínima elevou o vencedor de {from_pos}% para {to_pos}% por {label}",
+    "floor_inactive": "posição mínima {floor_pos}% inativa (vencedor {winner_pos}% acima do mínimo)",
+    "tilt_applied": "somente inclinação: ângulo das lâminas fixado em {tilt}% por {label}; posição definida por {handler}",
+    "tilt_deferred": "somente inclinação {tilt}% adiada — {handler} já definiu a inclinação {winner_tilt}%",
+    "ceiling_lowered": "posição máxima reduziu o vencedor de {from_pos}% para {to_pos}% por {label}",
+    "ceiling_inactive": "posição máxima {ceiling_pos}% inativa ({to_pos}% resolvido igual ou abaixo do máximo)",
+    "ceiling_overridden": "posição máxima {ceiling_pos}% substituída — uma posição mínima elevou a cobertura para {to_pos}%",
+    "floor_overrides_ceiling": "posição mínima elevada para {to_pos}% acima da máxima {ceiling_pos}% por {label} (o vencedor era {from_pos}%)",
+    "bound_yielded_to_hold": "limite {low_label}–{high_label} ({axis}) de {label} cedeu — a prioridade {priority} não supera {holder} ({holder_priority})",
+    "hold_position_carried": "o limite de inclinação comanda a cobertura — posição mantida em {position}% (e não os {shadow_pos}% que seriam)",
+    "tilt_bound_active": "limite de inclinação {low_label}–{high_label} ativo por {label}; aguardando a inclinação resolvida",
+    "tilt_bound_inactive": "limite de inclinação {low_label}–{high_label} inativo por {label}; inclinação resolvida {tilt}% já está dentro",
+    "tilt_clamped": "inclinação limitada de {from_tilt}% para {to_tilt}% por {label}",
+    "constraint_outside_window": "limite {low_label}–{high_label} ({axis}) de {label} não aplicado — fora da janela de horário, onde só se aplicam os limites mín./máx. definidos para continuar ativos",
+    "tilt_bound_enforced": "limite de inclinação {low_label}–{high_label} imposto em {tilt}% por {label} (nada definiu uma inclinação neste ciclo)"
+  },
+  "builder": {
+    "unknown": "Desconhecido",
+    "control_occupancy_timeout": "Tempo limite de ocupação",
+    "control_manual_override": "Controle manual",
+    "control_tracking_off_season": "Padrão: rastreamento desligado nesta estação",
+    "control_tilt_fixed": "{reason} — inclinação fixada por Personalizada nº {slot}",
+    "outside_window": "Fora da janela de horário → {pos_label} {pos}% (comandos pausados)",
+    "manual_divergence": "controle manual ativo — mantendo a cobertura em {held}% (o solar seria {raw}%)",
+    "tilt_fixed": "inclinação fixada em {tilt}% por Personalizada nº {slot}",
+    "interpolated": "interpolado → {final}%",
+    "inversed": "invertido → {final}%"
+  },
+  "engine": {
+    "direct_sun": "Sol direto",
+    "default_sunset_offset": "Padrão: deslocamento do pôr do sol",
+    "default_elevation_limit": "Padrão: limite de elevação",
+    "default_acceptance_angle_exit": "Padrão: saída do ângulo de aceitação",
+    "default_sun_behind_plane": "Padrão: sol atrás do plano",
+    "default_blind_spot": "Padrão: ponto cego",
+    "default": "Padrão"
+  },
+  "skip": {
+    "outside_window": "fora da janela de horário",
+    "sun_outside": "sol fora do ângulo de aceitação ou dos limites de elevação",
+    "sun_tracking_gate": "a condição do rastreamento solar está fechada{detail}",
+    "sun_tracking_off": "o rastreamento solar está desligado",
+    "manual_not_active": "controle manual não ativo",
+    "occupancy_disabled": "detecção de ocupação desativada",
+    "occupancy_not_active": "tempo limite de ocupação não ativo",
+    "climate_mode_off": "modo climático não ativado",
+    "climate_readings_unavailable": "leituras ou opções climáticas indisponíveis",
+    "climate_deferred": "controle de ofuscamento delegado aos manipuladores solar/ofuscamento",
+    "no_glare_zones": "nenhuma zona de ofuscamento ativa ou sol fora do ângulo de aceitação",
+    "cloud_skipped": "supressão por nebulosidade ignorada (sol fora do ângulo de aceitação)",
+    "cloud_inactive": "supressão por nebulosidade inativa (há sol direto ou o recurso está desativado)",
+    "cloud_deferred_extreme_heat": "supressão por nebulosidade adiada — a espera por calor extremo tem precedência",
+    "weather_not_active": "substituição meteorológica não ativa",
+    "custom_not_active": "posição personalizada nº {slot} não ativa",
+    "always_matches": "sempre corresponde",
+    "group_scene_not_lock": "a intenção do grupo é uma cena, não um bloqueio",
+    "no_group_lock": "sem intenção de bloqueio de grupo",
+    "group_lock_not_scene": "a intenção do grupo é um bloqueio, não uma cena",
+    "no_group_scene": "sem intenção de cena de grupo",
+    "not_active": "não ativo"
+  }
+}

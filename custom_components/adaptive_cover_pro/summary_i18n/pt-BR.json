@@ -1,0 +1,361 @@
+{
+  "banner": {
+    "dry_run": "⚠️ **O modo de simulação está LIGADO** — as posições são calculadas e registradas, mas nenhum comando é enviado e as coberturas NÃO vão se mover."
+  },
+  "headers": {
+    "your_cover": "**Sua cobertura**",
+    "cover_warnings": "**Avisos da cobertura**",
+    "how_it_decides": "**Como ela decide** (a primeira regra que corresponder vence)",
+    "position_limits": "**Limites de posição**",
+    "proxy_enabled": "**Cobertura proxy**: ativada",
+    "proxy_disabled": "**Cobertura proxy**: desativada",
+    "decision_priority": "**Prioridade de decisão** (a mais alta vence, ✅ ativo ❌ não configurado)"
+  },
+  "cover": {
+    "type_with_entities": "{type_label} controlando {entity_str}",
+    "building_profile": "🏢 Vinculado ao perfil do edifício: {name}"
+  },
+  "words": {
+    "sensor_singular": "sensor",
+    "sensor_plural": "sensores",
+    "source_singular": "fonte",
+    "source_plural": "fontes"
+  },
+  "fragments": {
+    "as_minimum": " (como mínimo)",
+    "as_maximum": " (no máximo {max}%)",
+    "safety": " 🔒 segurança: também age fora da janela de horário",
+    "template_value": "[modelo]"
+  },
+  "rules": {
+    "weather": "🌧️ Proteção contra intempéries: se {wx_condition} → as coberturas recolhem para {weather_pos}%{weather_min}{weather_tilt}{delay}{bypass}",
+    "manual": "✋ Controle manual: pausa o controle automático quando você move a cobertura{detail}",
+    "custom_tilt_only": "🎯 {label}: se {trigger} estiver ativo → somente inclinação (lâmina fixa em {slat}%; posição definida pelo rastreamento solar)",
+    "custom": "🎯 {label}: se {trigger} estiver ativo → {target}{cp_min}{tilt_note} — ignora os limites de variação e o controle automático{safety}",
+    "motion": "🚶 Ocupação: se não houver ocupação por {motion_timeout}s ({sources}) → {action}",
+    "cloud": "☁️ Supressão por nebulosidade: ignora o rastreamento solar{cloud} → {fallback}",
+    "climate": "🌡️ Modo climático: ajusta a estratégia para aquecimento/resfriamento{detail}",
+    "glare": "🔆 Zonas de ofuscamento: abaixa mais a persiana para proteger áreas do piso contra o ofuscamento{detail}",
+    "solar": "☀️ Acompanha o sol{sun_desc} e calcula a posição para bloquear a luz solar direta{today}",
+    "solar_disabled": "☀️ Rastreamento solar desativado — as coberturas mantêm a posição; modo climático, controle manual, posições personalizadas e outras substituições continuam ativos",
+    "default": "🌙 Padrão (nenhuma regra corresponde) → {default_pos}%"
+  },
+  "weather": {
+    "wind": "vento > {thresh}",
+    "wind_dir": " vindo da janela ±{tol}°",
+    "rain": "chuva > {thresh}",
+    "is_raining": "estiver chovendo",
+    "is_windy": "estiver ventando",
+    "severe": "{count} sensor(es) de tempo severo",
+    "condition_default": "condição do tempo",
+    "condition_join": " ou ",
+    "delay": " (aguarda {delay}s após normalizar)",
+    "bypass": " ⚠️ interrompe toda a automação enquanto acionado",
+    "disabled_warning": "🌧️ Proteção contra intempéries: ⚠️ há sensores configurados, mas o recurso está DESLIGADO — as substituições meteorológicas são ignoradas"
+  },
+  "manual": {
+    "pauses_for": "pausa por {duration}",
+    "until_sunset": "mantém até o próximo pôr do sol",
+    "until_sunrise": "mantém até o próximo nascer do sol",
+    "until_next_sun_event": "mantém até o próximo nascer ou pôr do sol",
+    "until_window_end": "mantém até o fim da janela de horário",
+    "until_window_end_no_window": "⚠️ O controle manual está definido para durar até o fim da janela de horário, mas nenhum horário de término está configurado — a duração configurada é usada no lugar",
+    "threshold": "limite {threshold}%",
+    "resets_on_move": "redefine no próximo movimento",
+    "ignore_intermediate": "ignora posições intermediárias",
+    "ignore_external": "somente ACP (ignora movimentos externos)",
+    "input_entities": "substituição por sensor de entrada: {count} sensor(es)",
+    "transit_timeout": "tempo limite de trânsito: {seconds}s"
+  },
+  "custom": {
+    "tilt_note": ", inclinação {tilt}%",
+    "trigger_sensors": "qualquer um de {n} sensores",
+    "trigger_template": "modelo",
+    "trigger_join": " ou ",
+    "tilt_bound_min": ", inclinação de no mínimo {min}%",
+    "tilt_bound_max": ", inclinação de no máximo {max}%",
+    "tilt_bound_range": ", inclinação {min}–{max}%",
+    "no_position_claim": "a posição calculada",
+    "outside_window": "🕗 {label}: os limites mín./máx. continuam ativos fora da janela de horário (mesmo assim, o slot nunca define uma posição nesse período).",
+    "scope_to_window": "🕗 {label}: só se aplica dentro da janela de horário — quando ela termina, o slot é desativado e a posição de fim de janela é aplicada.",
+    "slot_label_default": "Personalizada nº {slot}"
+  },
+  "warnings": {
+    "custom_position_bound_conflict": "⚠️ {label}: o máximo ({max}%) está abaixo do mínimo ({min}%) — o mínimo vence e o máximo é ignorado.",
+    "custom_tilt_only_conflict": "⚠️ {label}: somente inclinação está ligado — Modo mínimo / Usar posição My são ignorados neste slot.",
+    "custom_tilt_only_bounds_discarded": "⚠️ {label}: lâmina fixa em {slat}% — os limites de inclinação configurados são ignorados neste slot.",
+    "custom_tilt_only_no_effect": "⚠️ {label}: somente inclinação está ligado sem ângulo de lâmina nem limites de inclinação configurados — este slot não tem efeito.",
+    "custom_outside_window_no_bounds": "⚠️ {label}: manter restrições ativas fora da janela de horário está ligado, mas este slot não configura mínimo nem máximo — a opção não tem efeito. Apenas limites mín./máx. continuam ativos nesse período; uma posição exata nunca.",
+    "custom_outside_window_redundant": "⚠️ {label}: manter restrições ativas fora da janela de horário está ligado, mas a prioridade 100 já age fora da janela (e ignora o controle automático e os limites de variação) — a opção não muda nada aqui.",
+    "custom_scope_to_window_no_fixed_claim": "⚠️ {label}: aplicar apenas na janela de horário está ligado, mas este slot não define uma posição exata nem usa a posição My — a opção não tem efeito. Ela restringe apenas a posição exata; se um limite mín./máx. continua valendo após a janela é decidido por manter restrições ativas fora da janela de horário.",
+    "custom_scope_to_window_safety_ignored": "⚠️ {label}: aplicar apenas na janela de horário está ligado, mas a prioridade 100 é de segurança — agir fora da janela é justamente o que essa prioridade significa, por isso a opção é ignorada aqui.",
+    "custom_scope_to_window_needs_return": "⚠️ {label}: \"Mover coberturas para a posição padrão atual no horário de término\" está DESLIGADO — o slot é desativado no horário de término, mas nada reposiciona a cobertura, então ela fica onde o slot a deixou. Ligue essa opção.",
+    "motion_hold_no_sensors": "⚠️ o modo hold_position está definido, mas nenhuma fonte de ocupação está configurada — a opção não tem efeito até que uma fonte de ocupação seja adicionada",
+    "cloud_settings_ignored": "⚠️ A supressão por nebulosidade está desativada, portanto será ignorado: {items}.",
+    "sun_track_min_below_floor": "⚠️ Mínimo do rastreamento solar {sun_min}% < posição mínima {min_pos}% — o piso sempre ativo prevalece; o piso do rastreamento solar será elevado para {min_pos}%.",
+    "snap_closed_below_conflicts_min_pos": "⚠️ Fechar totalmente abaixo de {threshold}% + posição mínima {min_pos}% — o piso sempre ativo já cobre toda a faixa de fechamento e prevalece, então esta opção nunca terá efeito. Reduza a posição mínima para menos de {floor_bound}% ou aumente o limite acima de {threshold_bound}% para que ela faça algo.",
+    "snap_closed_below_conflicts_max_pos": "⚠️ Fechar totalmente abaixo de {threshold}% + posição máxima {max_pos}% — o teto sempre ativo já cobre toda a faixa de fechamento e prevalece, então esta opção nunca terá efeito. Aumente a posição máxima acima de {ceiling_bound}% ou o limite acima de {threshold_bound}% para que ela faça algo.",
+    "snap_closed_below_floor_active": "⚠️ Fechar totalmente abaixo de {threshold}% + um grupo de coberturas misto (algumas suportam set_position, outras apenas abrir/fechar) — o piso do rastreamento solar continua ativo para o grupo todo (issue #569), então uma demanda que ele reduz a fechado fica em {floor_pct}% em vez de um 0% real na(s) cobertura(s) com controle de posição.",
+    "mode2_min_position": "⚠️ Inclinação MODE2 + posição mínima {min_pos}% — no MODE2, o ângulo aberto (horizontal) das lâminas É 50%, então qualquer posição mínima ≥ 50 reduz toda decisão de clima/ofuscamento ao piso e a cobertura deixa de bloquear o calor.",
+    "somfy_my_unset": "⚠️ A predefinição Somfy My está ativada para um ou mais destinos, mas o valor de My não está definido — usa a % configurada.",
+    "proxy_no_min": "⚠️ A cobertura proxy está ativada, mas nenhum slot de posição personalizada tem Modo mínimo ligado — a cobertura gerenciada não será limitada.",
+    "custom_and_no_sensors": "⚠️ {label}: o modo de combinação AND está definido, mas nenhum sensor de gatilho está configurado — o modelo sozinho ativa o slot.",
+    "group_empty": "⚠️ Este grupo não tem membros — não comandará nada.",
+    "forecast_source_no_weather_entity": "⚠️ A fonte de temperatura externa é baseada em previsão, mas nenhuma entidade de clima está configurada — a previsão recorrerá silenciosamente à leitura atual. Configure uma entidade de clima em Clima, luz e nuvens.",
+    "travel_time_unmeasurable": "⚠️ {entities} informam um estado presumido, portanto o tempo de percurso não pode ser medido e nenhum foi informado — os painéis não mostrarão o movimento. Informe um tempo em Calibração → Tempo de percurso.",
+    "weather_window_scoped": "⚠️ A proteção contra intempéries só age dentro da janela de horário — fora dela, a cobertura segue a posição de fim de janela / pôr do sol, e o clima não a protegerá durante a noite.",
+    "weather_tilt_min_mode": "⚠️ Há uma inclinação de segurança climática definida, mas o modo de posição mínima está ligado — no modo mínimo, o clima apenas eleva um piso de posição que outra regra precisa atender e nunca define as lâminas, então a inclinação é ignorada."
+  },
+  "motion": {
+    "template_source": "modelo de ocupação",
+    "action_hold": "as coberturas mantêm a posição atual (voltam ao padrão quando o sol sai do ângulo de aceitação solar)",
+    "action_return": "as coberturas voltam ao padrão ({default_pos}%)"
+  },
+  "cloud": {
+    "is_sunny": "is_sunny={value}",
+    "lux": "lux < {thresh} lx",
+    "lux_no_thresh": "lux ({entity})",
+    "irradiance": "irradiância < {thresh} W/m²",
+    "irradiance_no_thresh": "irradiância ({entity})",
+    "coverage": "nuvens > {thresh}%",
+    "coverage_no_thresh": "nuvens ({entity})",
+    "weather_in": "tempo não está em {{{states}}}",
+    "weather_fallback": " (recorre a {weather})",
+    "when": " quando {parts}",
+    "fallback_cloudy": "posição nublada {pos}%",
+    "fallback_default": "padrão ({default_pos}%)",
+    "hold_time": " · espera de suavização {secs}s",
+    "release": " · libera quando {parts}",
+    "lux_release": "lux ≥ {release} lx",
+    "irradiance_release": "irradiância ≥ {release} W/m²",
+    "coverage_release": "nuvens ≤ {release}%",
+    "ignored_tilt": "ângulo das lâminas com nebulosidade {tilt}%",
+    "ignored_escalation": "atraso para abrir totalmente {delay}",
+    "escalation": " · abre totalmente após {delay}"
+  },
+  "info": {
+    "light_sensors_off": "📊 Sensores de luz configurados ({names}), mas a supressão por nebulosidade está desligada.",
+    "light_lux": "lux",
+    "light_irradiance": "irradiância",
+    "light_cloud_coverage": "cobertura de nuvens"
+  },
+  "climate": {
+    "comfort_range": "faixa de conforto {lo}–{hi}°C",
+    "using": "usando {entity}",
+    "using_area": "usando o sensor de temperatura da área",
+    "outside_thresh": "externa: {entity} > {thresh}°C",
+    "outside": "externa: {entity}",
+    "weather": "tempo: {entity}",
+    "presence": "presença: {entity}",
+    "transparent": "persiana transparente",
+    "winter_close": "fecha totalmente no inverno para isolamento",
+    "summer_full_close": "fecha totalmente no calor do verão",
+    "extreme_heat": "mantém {pos}% o dia todo acima de {thresh}°C no exterior",
+    "hold_time": " · espera de suavização {secs}s",
+    "release": " · libera quando {parts}",
+    "temp_low_release": "inverno ≥ {release}°",
+    "temp_high_release": "verão ≤ {release}°",
+    "outside_release": "externa ≤ {release}°",
+    "extreme_heat_release": "extremo ≤ {release}°"
+  },
+  "glare": {
+    "zones": "zonas: {names}",
+    "window": "janela de {width:.2f}m",
+    "z_height": "Altura Z: {values}",
+    "z_value": "{z:.2f}m"
+  },
+  "solar": {
+    "azimuth": "azimute {azimuth}°",
+    "fov": "ângulo de aceitação solar ±{fov_l}°/{fov_r}°",
+    "elev_above": "acima de {elev}°",
+    "elev_below": "abaixo de {elev}°",
+    "elevation": "elevação {parts}",
+    "elev_join": " e ",
+    "today_window": " (hoje: sol na janela {start} → {end})",
+    "today_no_window": " (hoje: o sol não entra na janela)",
+    "minimize_one_step": "vai direto à cobertura total e mantém (1 passo)",
+    "minimize_steps": "atinge a cobertura total em até {steps} passos",
+    "minimize": "{indent}🪟 Minimizar movimentos — {detail}, arredondando para mais cobertura para reduzir os movimentos do motor.",
+    "snap_closed_below": "{indent}📎 Fechar totalmente abaixo de {threshold}% — uma demanda do rastreamento solar abaixo de {threshold}% (mas acima de 0%) vai direto para totalmente fechado, em vez de deixar uma fresta mínima.",
+    "gate_sensors": "{indent}🚦 Condição do rastreamento solar: {sensors} decidem se há rastreamento solar.",
+    "gate_template": "{indent}🚦 Condição do rastreamento solar: um modelo decide se há rastreamento solar.",
+    "gate_both": "{indent}🚦 Condição do rastreamento solar: {sensors} e um modelo ({mode}) decidem se há rastreamento solar.",
+    "gate_explainer": "{indent}Enquanto a condição for falsa, o posicionamento solar é ignorado e a cobertura vai para a posição padrão. Modo climático, movimento e controle manual não são afetados, e a janela de operação continua aberta — ao contrário da condição diurna, que fecha a janela e suprime todos eles. As zonas de ofuscamento continuam ativas, mas descartam os limites exclusivos do rastreamento solar, pois estes só se aplicam com o rastreamento ativo."
+  },
+  "timing": {
+    "from_entity": "a partir de {entity}",
+    "from_time": "a partir de {time}",
+    "from_sunrise": "a partir do nascer do sol",
+    "until_entity": "até {entity}",
+    "until_time": "até {time}",
+    "active_daylight": "Ativo durante o dia",
+    "line": "{indent}🕒 {timing}.",
+    "sunrise_gates_start": "{indent}🌄 Aguarda o nascer do sol antes de começar — a janela abre no horário de início ou no nascer do sol, o que for mais tarde.",
+    "ann_via": "via {entity}",
+    "ann_today": "hoje ~{time}",
+    "offset_plus": "+{minutes} min",
+    "offset_minus": "{minutes} min",
+    "after_end_to_default": "{indent}🔚 Após o horário de término → {default_pos}%.",
+    "after_sunset": "{indent}🌅 Após o pôr do sol{ann} → {target}.",
+    "after_label": "{indent}🌅 Após {label}{ann} → {target}.",
+    "label_end_or_sunset": "o horário de término/pôr do sol",
+    "label_sunset": "o pôr do sol",
+    "after_sunrise": "{indent}🌄 Após o nascer do sol{ann} → {default_pos}% (o rastreamento é retomado).",
+    "return_sunset": "{indent}🔚 Mover para a posição padrão no horário de término: ligado",
+    "end_of_window": "{indent}🔚 Posição de fim de janela → {target} do horário de término até o pôr do sol (depois aplica-se a posição de pôr do sol, se definida).",
+    "end_of_window_needs_return": "{indent}⚠️ A posição de fim de janela está definida, mas \"Mover coberturas no horário de término\" está DESLIGADO — ela não será aplicada. Ligue essa opção.",
+    "gate_sensors": "{indent}🌗 Condição diurna: {sensors} decidem entre dia e escuro.",
+    "gate_template": "{indent}🌗 Condição diurna: um modelo decide entre dia e escuro.",
+    "gate_both": "{indent}🌗 Condição diurna: {sensors} e um modelo ({mode}) decidem entre dia e escuro.",
+    "gate_explainer": "{indent}Quando a condição indica dia, o ACP rastreia o sol; quando indica escuro, o ACP aplica a posição de pôr do sol. A condição substitui o limite astronômico de pôr/nascer do sol; os horários de início/término ainda limitam a janela.",
+    "gate_offset_ignored": "{indent}⚠️ O deslocamento de pôr do sol/nascer do sol é ignorado enquanto houver uma condição diurna — é a condição, e não o relógio, que decide o limite."
+  },
+  "blind_spot": {
+    "line": "🟥 Ponto cego: ignora o sol em {bs} (gamma a partir da normal da janela — por exemplo, árvore ou beiral do telhado).",
+    "range": "{left}°–{right}°",
+    "elevation": "até {elev}° de elevação",
+    "elevation_above": "acima de {elev}° de elevação"
+  },
+  "default": {
+    "tilt": "  ↳ Inclinação padrão: {tilt}% (usada sempre que a posição volta ao padrão)",
+    "sunset_tilt": "  ↳ Inclinação do pôr do sol: {tilt}% (usada sempre que a posição volta ao padrão, durante o pôr do sol)"
+  },
+  "limits": {
+    "range": "Faixa: {lo}–{hi}{qualifier}",
+    "qualifier_both": " (somente durante o rastreamento solar)",
+    "qualifier_min": " (mín. somente durante o rastreamento solar)",
+    "qualifier_max": " (máx. somente durante o rastreamento solar)",
+    "default": "Padrão: {pos}%",
+    "min_change": "Variação mínima: {delta}%",
+    "min_interval": "Intervalo mínimo: {delta} min",
+    "position_tolerance": "Tolerância de posição: {tol}%",
+    "position_matching_on": "📍 Correspondência de posição ligada (reenvia até a cobertura atingir o destino)",
+    "position_matching_off": "📍 Correspondência de posição desligada (comanda uma vez; uma parada fora da tolerância vira controle manual)",
+    "inverse_state": "Inverter estado",
+    "open_close_threshold": "Limite de abrir/fechar: {thresh}%",
+    "calibration": "Calibração {lo}→{hi}",
+    "calibration_on": "Calibração de posição ligada",
+    "sun_tracking_min": "Mínimo do rastreamento solar: {pos}%",
+    "separator": " · ",
+    "travel_time": "Tempo de percurso: {done}/{total} coberturas",
+    "travel_time_manual": "Tempo de percurso: {done}/{total} coberturas ({manual} inseridos manualmente)"
+  },
+  "movement": {
+    "queue": "🚦 Comandos serializados na fila \"{queue}\" (intervalo de {gap}s)"
+  },
+  "my": {
+    "entities_enabled": "🎛️ Entidades de predefinição My: ativadas",
+    "entities_disabled": "🎛️ Entidades de predefinição My: desativadas",
+    "somfy_preset": "🎛️ Predefinição Somfy My: {pos}% (usada onde ativada acima)",
+    "label_my_set": "My ({pos}%)",
+    "label_my_unset": "My (não definido → {pct}%)",
+    "label_plain": "{pct}%"
+  },
+  "cover_types": {
+    "blind": "Persiana rolô",
+    "awning": "Toldo horizontal",
+    "tilt": "Persiana veneziana / inclinável",
+    "oscillating_awning": "Toldo oscilante",
+    "venetian": "Persiana veneziana (eixo duplo)",
+    "roof_window": "Janela de telhado",
+    "sliding_curtain": "Cortina deslizante",
+    "louvered_roof": "Telhado de lâminas",
+    "day_night_shade": "Persiana dia/noite",
+    "dual_panel": "Painel duplo"
+  },
+  "axes": {
+    "position": "Posição",
+    "tilt": "Inclinação"
+  },
+  "geometry": {
+    "window": {
+      "tall": "janela de {h}m de altura",
+      "blocking_glass": "bloqueando o sol a {d}m do vidro",
+      "reveal": "vão {depth}m",
+      "sill": "peitoril {sill}m",
+      "height": "altura da janela {v}m"
+    },
+    "awning": {
+      "length": "toldo de {v}m",
+      "angle": "inclinado a {v}°",
+      "shade_mode_window": "sombrear o vidro da janela",
+      "shade_mode_area": "sombrear a área à frente (varanda)",
+      "blocking_wall": "bloqueando o sol a {v}m da parede"
+    },
+    "slat": {
+      "depth": "profundidade da lâmina {v}cm",
+      "spacing": "espaçamento {v}cm",
+      "mode": "modo: {v}",
+      "angle_0": "ângulo em 0% {v}°",
+      "angle_100": "ângulo em 100% {v}°",
+      "horizontal_percent": "horizontal em {v}%",
+      "min_reflected_elevation": "sol refletido mantido pelo menos {v}° acima"
+    },
+    "oscillating": {
+      "arm": "braço de {v}m",
+      "sweep": "varredura {lo}°–{hi}°",
+      "housing_offset": "deslocamento da caixa {v}m",
+      "pivot_offset": "deslocamento do pivô {v}m"
+    },
+    "roof": {
+      "pitch": "inclinação do telhado {v}° em relação à horizontal",
+      "height_above": "telhado {v}m acima da janela (condição de cumeeira)",
+      "max_slat_angle": "ângulo máximo das lâminas {v}°"
+    },
+    "sliding": {
+      "slide": "deslizamento: {v}",
+      "dir_left": "simples (esquerda)",
+      "dir_right": "simples (direita)",
+      "dir_bi_part": "abertura central",
+      "width": "largura da janela {v}m",
+      "shade_area": "área de sombra ({x1}, {y1})–({x2}, {y2}) m",
+      "binary": "abrir/fechar binário (sem área de sombra)"
+    },
+    "venetian": {
+      "skip_tilt": "ignorar inclinação quando a posição > {skip_above}%",
+      "skip_tilt_suppress": "suprimir inclinação em {skip_above}% ou mais (sem envio neutro)",
+      "mode_position_and_tilt": "posição e inclinação",
+      "mode_tilt_only": "somente inclinação",
+      "tilt_only_scope_solar": "somente quando o rastreamento solar vence",
+      "inverse_tilt": "Inclinação invertida",
+      "max_tilt": "inclinação máx. {max_tilt}%",
+      "min_tilt": "inclinação mín. {min_tilt}%",
+      "tilt_safety_margin": "margem de segurança de inclinação {pct}%",
+      "tilt_transform": "remapeamento proporcional da inclinação na faixa mín.–máx.",
+      "post_settle_hold": "espera após estabilização {hold}s",
+      "backrotate_lag": "atraso de publicação do retorno das lâminas {lag}s",
+      "drift_reset": "correção de desvio a cada {threshold}% de inclinação acumulada (via {direction})",
+      "drift_reset_scope_solar": "somente comandos de rastreamento solar"
+    },
+    "day_night": {
+      "model_position_tilt": "posição e inclinação (eixo duplo)",
+      "model_split_range": "faixa dividida (eixo único)",
+      "model_dual_entity": "duas entidades de barra (entidade dupla)",
+      "rail_travel": "percurso das barras: {v}",
+      "rail_travel_concurrent": "as duas barras se movem simultaneamente depois que o barra da frente começa",
+      "rail_travel_serialized": "os barras se movem um de cada vez — a barra seguinte aguarda a liberação completa",
+      "rail_interlock": "intertravamento das barras: {v}",
+      "rail_interlock_on": "⚠️ um comando que uma barra não pode alcançar é concluído movendo antes o outro barra — o ACP pode mover o barra que você não comandou",
+      "rail_interlock_off": "um comando que uma barra não pode alcançar é ignorado"
+    },
+    "dual_panel": {
+      "front_entity": "painel frontal (transparente): {v}",
+      "triggers": "o blackout é acionado em: {v}",
+      "none": "sem gatilhos"
+    },
+    "fov": {
+      "computed": "Ângulo de aceitação calculado ≈ {deg}°/{deg}° (largura {w} m, profundidade do vão {d} m)"
+    }
+  },
+  "group": {
+    "header": "**Grupo de coberturas**",
+    "members": "Controla {acp_count} membro(s) ACP + {generic_count} cobertura(s) genérica(s)",
+    "member_acp": "- 🪟 {title} (ACP)",
+    "member_generic": "- 🪟 {entity} (genérica)",
+    "scene_priority": "As cenas de grupo se aplicam na prioridade {scene_priority} (acima do controle manual, abaixo da proteção contra intempéries)",
+    "lock": "🔒 Bloqueio de grupo na prioridade {lock_priority} — congela os membros no lugar; a segurança do próprio membro ainda vence em caso de empate",
+    "stagger": "Membros comandados com {stagger}s de intervalo",
+    "cover_entity": "Entidade de cobertura agregada exposta — arrastá-la comanda todos os membros",
+    "area": "A associação acompanha a área '{area}' — coberturas nela entram automaticamente"
+  }
+}
