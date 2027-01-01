@@ -332,10 +332,10 @@
       "model_split_range": "faixa dividida (eixo único)",
       "model_dual_entity": "duas entidades de barra (entidade dupla)",
       "rail_travel": "percurso das barras: {v}",
-      "rail_travel_concurrent": "as duas barras se movem simultaneamente depois que o barra da frente começa",
-      "rail_travel_serialized": "os barras se movem um de cada vez — a barra seguinte aguarda a liberação completa",
+      "rail_travel_concurrent": "as duas barras se movem simultaneamente depois que a barra da frente começa",
+      "rail_travel_serialized": "as barras se movem uma de cada vez — a barra seguinte aguarda a liberação completa",
       "rail_interlock": "intertravamento das barras: {v}",
-      "rail_interlock_on": "⚠️ um comando que uma barra não pode alcançar é concluído movendo antes o outro barra — o ACP pode mover o barra que você não comandou",
+      "rail_interlock_on": "⚠️ um comando que uma barra não pode alcançar é concluído movendo antes a outra barra — o ACP pode mover a barra que você não comandou",
       "rail_interlock_off": "um comando que uma barra não pode alcançar é ignorado"
     },
     "dual_panel": {
