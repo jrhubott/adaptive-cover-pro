@@ -729,6 +729,12 @@ _CURRENCY_CLAIMS = {
     "en": ("up to date", "latest version", "is current"),
     "de": ("auf dem neuesten Stand", "ist aktuell", "neueste Version"),
     "fr": ("est à jour", "sont à jour", "êtes à jour", "dernière version"),
+    "pt-BR": (
+        "está atualizado",
+        "estão atualizados",
+        "versão mais recente",
+        "última versão",
+    ),
 }
 
 

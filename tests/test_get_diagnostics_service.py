@@ -422,7 +422,7 @@ def test_translations_contain_get_diagnostics_key():
         / "adaptive_cover_pro"
         / "translations"
     )
-    for lang in ("en", "de", "fr"):
+    for lang in ("en", "de", "fr", "pt-BR"):
         data = json.loads((translations_dir / f"{lang}.json").read_text())
         assert "get_diagnostics" in data.get(
             "services", {}

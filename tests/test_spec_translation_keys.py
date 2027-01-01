@@ -96,7 +96,8 @@ def _load_translation_bundle(language: str) -> dict:
 def _load_all_translation_bundles() -> dict[str, dict]:
     """Load ``translations/{en,de,fr}.json`` keyed by language code."""
     return {
-        language: _load_translation_bundle(language) for language in ("en", "de", "fr")
+        language: _load_translation_bundle(language)
+        for language in ("en", "de", "fr", "pt-BR")
     }
 
 
@@ -401,7 +402,7 @@ class TestSensorSpecTranslationKeys:
         binary_keys = {spec.key for spec in _BINARY_SENSOR_SPECS} | {mismatch_key}
         button_keys = {_class_translation_key(AdaptiveCoverButton)}
 
-        for language in ("de", "fr"):
+        for language in ("de", "fr", "pt-BR"):
             data = _load_translation_bundle(language)
             binary_sensor = data["entity"]["binary_sensor"]
             for key in binary_keys:

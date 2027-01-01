@@ -1,6 +1,6 @@
 """Tests for translation files — structural parity with en.json + content hygiene.
 
-The integration ships English, German, and French. `en.json` is the single
+The integration ships English, German, French, and Brazilian Portuguese. `en.json` is the single
 source of truth. DE/FR must match en.json exactly for every section including
 `services`.
 """
@@ -22,7 +22,7 @@ TRANSLATIONS_DIR = (
     / "translations"
 )
 
-SHIPPED_LANGUAGES = {"en", "de", "fr"}
+SHIPPED_LANGUAGES = {"en", "de", "fr", "pt-BR"}
 
 EN_ONLY_SECTIONS: tuple[str, ...] = ()
 
@@ -85,7 +85,7 @@ def _strip_en_only(keys: set[str]) -> set[str]:
 
 
 def test_shipped_translation_files_exist() -> None:
-    """Exactly en, de, fr are present in translations/."""
+    """Exactly en, de, fr, and pt-BR are present in translations/."""
     actual = {f.stem for f in TRANSLATION_FILES}
     assert actual == SHIPPED_LANGUAGES, (
         f"Translation file mismatch. "
